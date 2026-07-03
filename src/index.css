@@ -1,0 +1,157 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+Tamil:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-serif-tamil: "Noto Serif Tamil", serif;
+  --font-tamil: "Noto Serif Tamil", serif;
+
+  --color-bg-base: var(--bg-base);
+  --color-bg-surface: var(--bg-surface);
+  --color-bg-surface-2: var(--bg-surface-2);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-light: var(--primary-light);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+  --color-error: var(--error);
+  --color-error-bg: var(--error-bg);
+  --color-info: var(--info);
+  --color-info-bg: var(--info-bg);
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.animate-shimmer {
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite linear;
+}
+
+:root {
+  --bg-base: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-surface-2: #f1f5f9;
+  --primary: #0055A4;
+  --primary-hover: #004482;
+  --primary-light: #0055A415;
+  --gold: #d4af37;
+  --gold-light: #d4af3720;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --success: #16a34a;
+  --success-bg: #16a34a15;
+  --warning: #f59e0b;
+  --warning-bg: #f59e0b15;
+  --error: #ef4444;
+  --error-bg: #ef444415;
+  --info: #0ea5e9;
+  --info-bg: #0ea5e915;
+  --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+.dark {
+  --bg-base: #0d0d12;
+  --bg-surface: #13131e;
+  --bg-surface-2: #1a1a28;
+  --primary: #c0392b;
+  --primary-hover: #e74c3c;
+  --primary-light: #c0392b20;
+  --gold: #d4a044;
+  --gold-light: #d4a04420;
+  --text-primary: #e8e0d0;
+  --text-secondary: #9999aa;
+  --text-muted: #555566;
+  --border: #ffffff12;
+  --border-strong: #ffffff25;
+  --success: #22c55e;
+  --success-bg: #22c55e15;
+  --warning: #f5a623;
+  --warning-bg: #f5a62315;
+  --error: #ef4444;
+  --error-bg: #ef444415;
+  --info: #60a5fa;
+  --info-bg: #60a5fa15;
+  --shadow: 0 2px 12px rgba(0,0,0,0.4);
+  --shadow-md: 0 4px 24px rgba(0,0,0,0.6);
+}
+
+body {
+  @apply bg-bg-base text-text-primary font-sans transition-colors duration-200 antialiased;
+  -webkit-tap-highlight-color: transparent;
+  scroll-behavior: smooth;
+  overscroll-behavior-y: none; /* Prevents pull-to-refresh on container level if needed or just bounce */
+}
+
+h1, h2, h3, h4, h5, h6 {
+  @apply font-serif-tamil;
+}
+
+/* Custom Utilities */
+@utility no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Better Slider for Mobile */
+input[type="range"] {
+  @apply cursor-pointer outline-none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  @apply appearance-none w-6 h-6 rounded-full bg-primary border-4 border-white shadow-lg active:scale-125 transition-transform;
+}
+
+input[type="range"]::-moz-range-thumb {
+  @apply w-6 h-6 rounded-full bg-primary border-4 border-white shadow-lg active:scale-125 transition-transform;
+}
+
+/* Safe Area Insets for Mobile */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  /* Force black and white QR for scanning */
+  img[alt*="QR code"] {
+    filter: contrast(200%) grayscale(100%) !important;
+    width: 180px !important;
+    height: 180px !important;
+  }
+  
+  body {
+    background: white !important;
+  }
+  
+  .Card {
+    box-shadow: none !important;
+    border-color: black !important;
+  }
+}

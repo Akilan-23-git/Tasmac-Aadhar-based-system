@@ -1,0 +1,8 @@
+{
+  "name": "TASMAC TNPDS Liquor Control System",
+  "description": "A demographic and Ration-linked alcohol control simulation for Tamil Nadu government shops.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
